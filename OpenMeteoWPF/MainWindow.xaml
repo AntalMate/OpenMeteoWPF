@@ -20,7 +20,6 @@
                 <Label x:Name="csap" Content="0 mm" HorizontalAlignment="Center" FontSize="50"/>
                 <GroupBox Margin="5" Header="Jelenlegi időjárás">
                     <StackPanel Orientation="vertical">
-                        <Label x:Name="most_leiras" Content="-" HorizontalAlignment="Center" FontSize="16"/>
                         <Label x:Name="most_ho" Content="Hőmérséklet: " HorizontalAlignment="Center" FontSize="16"/>
                         <Label x:Name="most_erzet" Content="Hőérzet: " HorizontalAlignment="Center" FontSize="16"/>
                         <Label x:Name="most_para" Content="Páratartalom: " HorizontalAlignment="Center" FontSize="16"/>

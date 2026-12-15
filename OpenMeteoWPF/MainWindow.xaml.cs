@@ -23,13 +23,31 @@ namespace OpenMeteoWPF
     {
         Hetnapos hetnapos;
         HttpClient client = new HttpClient();
+        Mostani mostani;
+        string mostaniurl = "https://api.open-meteo.com/v1/forecast?latitude=47.9333&longitude=20.8167&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m&timezone=auto";
         string hetnaposurl = "https://api.open-meteo.com/v1/forecast?latitude=47.9333&longitude=20.8167&hourly=temperature_2m,visibility,wind_gusts_10m,wind_speed_10m,soil_temperature_0cm,soil_temperature_6cm,soil_temperature_18cm,soil_temperature_54cm,rain";
         public MainWindow()
         {
             InitializeComponent();
             LoadOpenMeteo();
+            LoadMostani();
         }
 
+        private async void LoadMostani()
+        {
+            mostani = await MostaniService.GetMostani(mostaniurl);
+            getMost();
+        }
+
+        private void getMost()
+        {
+            if (mostani == null) return;
+
+            most_ho.Content = "Hőmérséklet: " + mostani.temperature_2m + " °C";
+            most_erzet.Content = "Hőérzet: " + mostani.apparent_temperature + " °C";
+            most_para.Content = "Páratartalom: " + mostani.relative_humidity_2m + " %";
+            most_szel.Content = "Szél: " + mostani.wind_speed_10m + " km/h, " + mostani.wind_direction_10m + "°";
+        }
         private async void LoadOpenMeteo()
         {
             hetnapos = await HetnaposService.GetHetnapos(hetnaposurl);
