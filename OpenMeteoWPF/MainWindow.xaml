@@ -5,12 +5,12 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:OpenMeteoWPF"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="650" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="300"/>
             <ColumnDefinition Width="*"/>
-            
+
         </Grid.ColumnDefinitions>
         <GroupBox Header="Groupbox" Grid.Column="0">
             <StackPanel Orientation="vertical" VerticalAlignment="Top">
@@ -18,16 +18,25 @@
                 <ComboBox x:Name="ora" Height="20"  Margin="5" SelectionChanged="oraChanged"></ComboBox>
                 <Label x:Name="fok" Content="2.4 c" HorizontalAlignment="Center" FontSize="50"/>
                 <Label x:Name="csap" Content="0 mm" HorizontalAlignment="Center" FontSize="50"/>
+                <GroupBox Margin="5" Header="Jelenlegi időjárás">
+                    <StackPanel Orientation="vertical">
+                        <Label x:Name="most_leiras" Content="-" HorizontalAlignment="Center" FontSize="16"/>
+                        <Label x:Name="most_ho" Content="Hőmérséklet: " HorizontalAlignment="Center" FontSize="16"/>
+                        <Label x:Name="most_erzet" Content="Hőérzet: " HorizontalAlignment="Center" FontSize="16"/>
+                        <Label x:Name="most_para" Content="Páratartalom: " HorizontalAlignment="Center" FontSize="16"/>
+                        <Label x:Name="most_szel" Content="Szél: " HorizontalAlignment="Center" FontSize="16"/>
+                    </StackPanel>
+                </GroupBox>
             </StackPanel>
         </GroupBox>
         <StackPanel Grid.Column="1">
-        <GroupBox Header="Groupbox" >
-            <StackPanel Orientation="vertical" VerticalAlignment="Top">
-                <Label x:Name="lato" Content="Látóhatár: " HorizontalAlignment="Center" FontSize="25"/>
-                <Label x:Name="szel" Content="Szélsebesség:" HorizontalAlignment="Center" FontSize="25"/>
-                <Label x:Name="szellokes" Content="Széllökések:" HorizontalAlignment="Center" FontSize="25"/>
-            </StackPanel>
-        </GroupBox>
+            <GroupBox Header="Groupbox" >
+                <StackPanel Orientation="vertical" VerticalAlignment="Top">
+                    <Label x:Name="lato" Content="Látóhatár: " HorizontalAlignment="Center" FontSize="25"/>
+                    <Label x:Name="szel" Content="Szélsebesség:" HorizontalAlignment="Center" FontSize="25"/>
+                    <Label x:Name="szellokes" Content="Széllökések:" HorizontalAlignment="Center" FontSize="25"/>
+                </StackPanel>
+            </GroupBox>
             <GroupBox Header="Föld hőmérséklete x cm mélyen" >
                 <StackPanel Orientation="vertical" VerticalAlignment="Top">
                     <Label x:Name="foldho1" Content="0 cm: " HorizontalAlignment="Center" FontSize="25"/>
@@ -37,6 +46,6 @@
                 </StackPanel>
             </GroupBox>
         </StackPanel>
-        
+
     </Grid>
 </Window>
