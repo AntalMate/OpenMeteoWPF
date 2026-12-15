@@ -23,7 +23,7 @@ namespace OpenMeteoWPF
     {
         Hetnapos hetnapos;
         HttpClient client = new HttpClient();
-        string hetnaposurl = "https://api.open-meteo.com/v1/forecast?latitude=47.9333&longitude=20.8167&hourly=temperature_2m,rain";
+        string hetnaposurl = "https://api.open-meteo.com/v1/forecast?latitude=47.9333&longitude=20.8167&hourly=temperature_2m,visibility,wind_gusts_10m,wind_speed_10m,soil_temperature_0cm,soil_temperature_6cm,soil_temperature_18cm,soil_temperature_54cm,rain";
         public MainWindow()
         {
             InitializeComponent();
@@ -55,6 +55,13 @@ namespace OpenMeteoWPF
                     int index = nap.SelectedIndex * 24 + ora.SelectedIndex;
                     fok.Content = hetnapos.Hourly.temperature_2m[index] + " °C";
                     csap.Content = hetnapos.Hourly.rain[index] + " mm";
+                    lato.Content = "Látóhatár: " + hetnapos.Hourly.visibility[index] + " m";
+                    szel.Content = "Szélsebesség: " + hetnapos.Hourly.wind_speed_10m[index] + " km/h";
+                    szellokes.Content = "Széllökések: " + hetnapos.Hourly.wind_gusts_10m[index] + " km/h";
+                    foldho1.Content = "0 cm: " + hetnapos.Hourly.soil_temperature_0cm[index] + " °C";
+                    foldho2.Content = "6 cm: " + hetnapos.Hourly.soil_temperature_6cm[index] + " °C";
+                    foldho3.Content = "18 cm: " + hetnapos.Hourly.soil_temperature_18cm[index] + " °C";
+                    foldho4.Content = "54 cm: " + hetnapos.Hourly.soil_temperature_54cm[index] + " °C";
                 }
                 catch(ArgumentOutOfRangeException e)
                 {
