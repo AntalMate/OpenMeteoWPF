@@ -14,9 +14,9 @@
         </Grid.ColumnDefinitions>
         <GroupBox Header="Groupbox" Grid.Column="0">
             <StackPanel Orientation="vertical" VerticalAlignment="Top">
-                <ComboBox x:Name="nap" Height="20"  Margin="5"></ComboBox>
-                <ComboBox x:Name="ora" Height="20"  Margin="5"></ComboBox>
-                <Label Content="2.4 c" HorizontalAlignment="Center" FontSize="50"/>
+                <ComboBox x:Name="nap" Height="20"  Margin="5" SelectionChanged="napChanged"></ComboBox>
+                <ComboBox x:Name="ora" Height="20"  Margin="5" SelectionChanged="oraChanged"></ComboBox>
+                <Label x:Name="fok" Content="2.4 c" HorizontalAlignment="Center" FontSize="50"/>
             </StackPanel>
         </GroupBox>
     </Grid>
