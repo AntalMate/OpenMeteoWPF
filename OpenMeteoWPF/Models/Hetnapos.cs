@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Reflection.PortableExecutable;
 using System.Text;
 
-namespace OpenMeteoWPF
+namespace OpenMeteoWPF.Models
 {
     public class Hetnapos
     {

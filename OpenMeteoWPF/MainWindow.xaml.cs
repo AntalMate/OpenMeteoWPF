@@ -1,4 +1,6 @@
-﻿using System.Net.Http;
+﻿using OpenMeteoWPF.Models;
+using OpenMeteoWPF.Services;
+using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text;
 using System.Windows;
@@ -28,8 +30,20 @@ namespace OpenMeteoWPF
 
         private async void LoadOpenMeteo()
         {
-            var data = await client.GetFromJsonAsync<Hetnapos>(hetnaposurl);
-            MessageBox.Show("Hajnali hő: " + data.Hourly.temperature_2m[0]+"°C");
+            Hetnapos data = await HetnaposService.GetHetnapos(hetnaposurl);
+            if (data != null)
+            {
+                List<String> napok = new List<String>();
+                foreach (var d in data.Hourly.time)
+                {
+                    napok.Add(d.Split("T")[0]);
+                    ora.Items.Add(d.Split("T")[1]);
+                }
+                nap.ItemsSource = napok.Distinct().ToList();
+                nap.SelectedIndex = 0;
+                ora.SelectedIndex = 0;
+            }
         }
+        //MessageBox.Show("Hajnali hő: " + data.hourly.temperature_2m[0]);
     }
 }
