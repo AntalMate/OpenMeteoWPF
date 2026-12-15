@@ -17,6 +17,7 @@
                 <ComboBox x:Name="nap" Height="20"  Margin="5" SelectionChanged="napChanged"></ComboBox>
                 <ComboBox x:Name="ora" Height="20"  Margin="5" SelectionChanged="oraChanged"></ComboBox>
                 <Label x:Name="fok" Content="2.4 c" HorizontalAlignment="Center" FontSize="50"/>
+                <Label x:Name="csap" Content="0 mm" HorizontalAlignment="Center" FontSize="50"/>
             </StackPanel>
         </GroupBox>
     </Grid>

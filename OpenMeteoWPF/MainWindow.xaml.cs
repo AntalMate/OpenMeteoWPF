@@ -23,7 +23,7 @@ namespace OpenMeteoWPF
     {
         Hetnapos hetnapos;
         HttpClient client = new HttpClient();
-        string hetnaposurl = "https://api.open-meteo.com/v1/forecast?latitude=47.9333&longitude=20.8167&hourly=temperature_2m";
+        string hetnaposurl = "https://api.open-meteo.com/v1/forecast?latitude=47.9333&longitude=20.8167&hourly=temperature_2m,rain";
         public MainWindow()
         {
             InitializeComponent();
@@ -54,6 +54,7 @@ namespace OpenMeteoWPF
                 {
                     int index = nap.SelectedIndex * 24 + ora.SelectedIndex;
                     fok.Content = hetnapos.Hourly.temperature_2m[index] + " °C";
+                    csap.Content = hetnapos.Hourly.rain[index] + " mm";
                 }
                 catch(ArgumentOutOfRangeException e)
                 {
